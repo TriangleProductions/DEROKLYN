@@ -3,214 +3,318 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DEROKLYN • BROKEN WORLD ARCHIVE</title>
+    <title>Deroklyn • Broken World Archive</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=VT323&amp;display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=VT323&display=swap');
 
         :root {
-            --void: #000000;
-            --solver: #ffea00;     /* Bright yellow like Absolute Solver */
-            --blood: #ff0033;
+            --bg: #050505;
+            --red: #aa0000;
+            --blood: #ff2222;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: var(--void);
-            color: var(--solver);
+            background: var(--bg);
+            color: #ccc;
             font-family: 'VT323', monospace;
-            overflow: hidden;
-            height: 100vh;
-            position: relative;
-            image-rendering: pixelated;
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        .scanline {
+        .background {
             position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(transparent 50%, rgba(255, 234, 0, 0.06) 50%);
-            background-size: 100% 4px;
-            pointer-events: none;
-            z-index: 9999;
-            animation: scan 6s linear infinite;
-            opacity: 0.4;
+            inset: 0;
+            background: linear-gradient(rgba(20,0,0,0.85), rgba(5,0,0,0.95)),
+                        url('https://picsum.photos/id/1015/1920/1080') center/cover;
+            filter: brightness(0.25) contrast(1.5) saturate(0.5);
+            z-index: -3;
         }
 
-        @keyframes scan {
-            0% { transform: translateY(-100%); }
-            100% { transform: translateY(300%); }
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.95) 85%);
+            z-index: -2;
         }
 
-        .glitch {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-family: 'Press Start 2P', cursive;
-            font-size: 42px;
-            letter-spacing: 8px;
-            text-shadow: 
-                0 0 10px var(--solver),
-                2px 2px 0 var(--blood),
-                -2px -2px 0 var(--blood);
-            animation: glitch-main 2s infinite alternate;
-            z-index: 10;
-            white-space: nowrap;
+        .noise {
+            position: fixed;
+            inset: 0;
+            background: url('https://www.transparenttextures.com/patterns/noise.png');
+            opacity: 0.15;
+            animation: noise 0.7s steps(5) infinite;
+            z-index: -1;
         }
 
-        @keyframes glitch-main {
-            0%   { transform: translate(-50%, -50%) skew(0); }
-            20%  { transform: translate(-52%, -48%) skew(10deg); }
-            100% { transform: translate(-50%, -50%) skew(0); }
+        @keyframes noise { 0%{transform:translate(0,0)} 100%{transform:translate(4px,3px)} }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 1px solid var(--red);
+            background: rgba(0,0,0,0.8);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .symbol {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 280px;
-            height: 280px;
-            background: url('https://picsum.photos/id/1015/600/600') center/cover; /* Replace with your own symbol */
-            filter: drop-shadow(0 0 60px var(--solver));
-            animation: rotate-slow 60s linear infinite, pulse-glow 4s ease-in-out infinite;
-            border: 3px solid var(--solver);
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 62px;
+            color: var(--blood);
+            text-shadow: 0 0 25px var(--blood), 4px 4px 0 #000;
+            animation: flicker 1.8s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        .subtitle { color: #880000; font-size: 20px; letter-spacing: 6px; }
+
+        /* GLOBE */
+        .globe-container {
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .globe {
+            width: 260px;
+            height: 260px;
+            margin: 0 auto;
+            background: radial-gradient(circle at 40% 40%, #440000, #000 70%);
+            border: 8px solid #ff4444;
             border-radius: 50%;
-            z-index: 5;
+            box-shadow: 
+                0 0 80px #ff0000,
+                inset 0 0 60px rgba(255, 60, 60, 0.6),
+                0 0 120px rgba(170, 0, 0, 0.5);
+            position: relative;
+            animation: globe-spin 120s linear infinite, pulse-glow 4s ease-in-out infinite;
+            cursor: crosshair;
         }
 
-        @keyframes rotate-slow {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to   { transform: translate(-50%, -50%) rotate(360deg); }
+        .globe::after {
+            content: "BROKEN";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff6666;
+            font-size: 22px;
+            font-weight: bold;
+            text-shadow: 0 0 15px #ff0000;
+            letter-spacing: 3px;
+        }
+
+        @keyframes globe-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         @keyframes pulse-glow {
-            0%, 100% { filter: drop-shadow(0 0 60px var(--solver)); }
-            50%      { filter: drop-shadow(0 0 90px var(--solver)) brightness(1.3); }
+            0%, 100% { box-shadow: 0 0 80px #ff0000, inset 0 0 60px rgba(255,60,60,0.6); }
+            50% { box-shadow: 0 0 120px #ff0000, inset 0 0 90px rgba(255,60,60,0.8); }
         }
 
-        .content {
-            position: absolute;
-            bottom: 15%;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            width: 90%;
-            max-width: 800px;
-            z-index: 20;
+        .main-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
         }
 
-        .log-container {
-            background: rgba(0, 0, 0, 0.85);
-            border: 2px solid var(--solver);
-            padding: 20px;
-            margin-top: 30px;
-            max-height: 320px;
-            overflow-y: auto;
-            text-align: left;
-            font-size: 18px;
-        }
-
-        .log-entry {
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed rgba(255,234,0,0.3);
-        }
-
-        .timestamp { color: #666; font-size: 14px; }
-
-        .warning {
+        .section-title {
             color: var(--blood);
-            animation: pulse 1.5s infinite;
-            margin: 15px 0;
-        }
-
-        footer {
-            position: fixed;
-            bottom: 10px;
-            width: 100%;
+            font-size: 28px;
+            margin: 50px 0 20px;
             text-align: center;
-            font-size: 14px;
-            color: #333;
+            border-bottom: 1px solid #440000;
+            padding-bottom: 10px;
         }
 
-        .hidden-text {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 12px;
-            color: #222;
-            cursor: help;
+        .log {
+            background: #0a0a0a;
+            border-left: 6px solid var(--blood);
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+        }
+
+        .timestamp { color: #666; font-size: 15px; }
+
+        .secret-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.98);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 40px;
+        }
+
+        .warning-header {
+            color: var(--blood);
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 30px;
         }
     </style>
 </head>
 <body>
 
-    <div class="scanline"></div>
+    <div class="background"></div>
+    <div class="vignette"></div>
+    <div class="noise"></div>
 
-    <!-- Main Symbol (like absolutesolver.com) -->
-    <div class="symbol"></div>
+    <header>
+        <h1>DEROKLYN</h1>
+        <div class="subtitle">BROKEN WORLD ARCHIVE — LIVE FEED</div>
+    </header>
 
-    <!-- Title -->
-    <div class="glitch">DEROKLYN</div>
+    <div class="main-content">
+        <div style="text-align:center; color:#ff6666; font-size:18px; margin:20px 0;">
+            █ _cex- IS WATCHING • THE WORLD IS CRACKING █
+        </div>
 
-    <div class="content">
-        <h2 style="margin-bottom:10px; font-size:28px;">BROKEN WORLD • LIVE ARCHIVE</h2>
-        <p class="warning">█ _cex- IS ACTIVE █ DO NOT TRUST THE FEED █</p>
+        <!-- GLOBE -->
+        <div class="globe-container">
+            <div class="globe" id="globe"></div>
+            <p style="margin-top:15px; color:#880000;">THE FRACTURE • LIVE</p>
+        </div>
 
-        <div class="log-container" id="logFeed">
-            <!-- Populated by JS -->
+        <div id="initial-logs"></div>
+
+        <!-- More reports appear when scrolling down -->
+        <h2 class="section-title">ADDITIONAL REPORTS</h2>
+        <div id="more-logs"></div>
+    </div>
+
+    <!-- Secret Overlays -->
+    <div id="secret1" class="secret-overlay">
+        <div style="max-width:600px; text-align:center; color:#ff5555;">
+            <h2>YOU WEREN'T SUPPOSED TO SEE THIS</h2>
+            <p style="font-size:22px; margin:30px 0;">_cex- already knows your name.</p>
+            <p>Type <strong>exit</strong> to go back...</p>
         </div>
     </div>
 
-    <div class="hidden-text" title="You shouldn't be here.">SIGNAL FRAGMENTED</div>
-
-    <footer>
-        DEROKLYN v0.8.3 • THE FRACTURE IS SPREADING • _cex- KNOWS YOU'RE WATCHING
-    </footer>
+    <div id="dretli-file" class="secret-overlay">
+        <div style="max-width:720px; background:#111; border:3px solid #aa0000; padding:40px;">
+            <h2 class="warning-header">CE X - ACTIVITY LOG [CLASSIFIED]</h2>
+            <div id="cex-logs" style="max-height:500px; overflow-y:auto;"></div>
+            <button onclick="closeDretli()" style="margin-top:25px; padding:15px 40px; background:#220000; color:#ff8888; border:2px solid #ff2222; font-family:VT323; cursor:pointer;">
+                CLOSE FILE
+            </button>
+        </div>
+    </div>
 
     <script>
-        const logs = [
-            {time: "JUST NOW", msg: "Kael Voss dropped offline in Sector 7."},
-            {time: "47s AGO", msg: "Lira Sol detected crying. Signal unstable."},
-            {time: "2m AGO", msg: "_cex- signature confirmed in the eastern layer."},
-            {time: "4m AGO", msg: "Mira-9 warning: 'The sky is lying again.'"},
-            {time: "9m AGO", msg: "New fracture opened. Reality patch failed."}
+        const initialLogs = [
+            {time: "JUST NOW", text: "Kael Voss reported scratching sounds coming from inside the walls."},
+            {time: "8 minutes ago", text: "Lira Sol saw _cex- standing at the end of her hallway."},
+            {time: "23 minutes ago", text: "Multiple reports of clocks running backwards."}
         ];
 
-        function populateLogs() {
-            const container = document.getElementById('logFeed');
-            container.innerHTML = '';
-            logs.forEach(log => {
+        const moreReports = [
+            {time: "47 minutes ago", text: "Mira-9's last transmission: \"It's learning how to wear our faces.\""},
+            {time: "1 hour ago", text: "A child drew _cex- perfectly... they had never been told about it."},
+            {time: "2 hours ago", text: "All mirrors in a 5-block radius began showing different reflections."},
+            {time: "3 hours ago", text: "Someone typed on this keyboard while the user was asleep."},
+            {time: "5 hours ago", text: "The sky flickered for 0.8 seconds in 14 cities simultaneously."}
+        ];
+
+        function renderLogs() {
+            // Initial logs
+            const initContainer = document.getElementById('initial-logs');
+            initContainer.innerHTML = '<h2 class="section-title">LIVE REPORTS</h2>';
+            initialLogs.forEach(log => {
                 const div = document.createElement('div');
-                div.className = 'log-entry';
-                div.innerHTML = `<span class="timestamp">[${log.time}]</span> ${log.msg}`;
-                container.appendChild(div);
+                div.className = 'log';
+                div.innerHTML = `<div class="timestamp">[ ${log.time} ]</div><div style="margin-top:12px;">${log.text}</div>`;
+                initContainer.appendChild(div);
+            });
+
+            // More logs
+            const moreContainer = document.getElementById('more-logs');
+            moreReports.forEach(log => {
+                const div = document.createElement('div');
+                div.className = 'log';
+                div.innerHTML = `<div class="timestamp">[ ${log.time} ]</div><div style="margin-top:12px;">${log.text}</div>`;
+                moreContainer.appendChild(div);
             });
         }
 
-        // Live updates
-        function liveUpdates() {
+        function liveUpdate() {
             setInterval(() => {
-                const container = document.getElementById('logFeed');
+                const container = document.getElementById('more-logs');
                 const newLog = document.createElement('div');
-                newLog.className = 'log-entry';
-                newLog.style.color = '#ff0033';
-                newLog.innerHTML = `<span class="timestamp">[LIVE]</span> <strong>_cex- ACTIVITY SPIKE DETECTED.</strong>`;
+                newLog.className = 'log';
+                newLog.style.borderLeftColor = '#ff0000';
+                newLog.innerHTML = `
+                    <div class="timestamp" style="color:#ff5555;">[ LIVE ]</div>
+                    <div style="margin-top:12px; color:#ff7777;">
+                        <strong>_cex- JUST MOVED CLOSER.</strong>
+                    </div>`;
                 container.insertBefore(newLog, container.firstChild);
-
-                if (container.children.length > 7) {
-                    container.removeChild(container.lastChild);
-                }
-            }, 7000);
+            }, 9500);
         }
 
+        // Globe click secret
+        document.getElementById('globe').addEventListener('click', () => {
+            alert("THE GLOBE IS CRACKING.\n\n_cex- sees you.");
+        });
+
+        // Keyboard secrets
+        let buffer = "";
+        document.addEventListener('keydown', (e) => {
+            buffer += e.key.toLowerCase();
+            if (buffer.length > 25) buffer = buffer.slice(-25);
+
+            if (buffer.includes("-secret-")) {
+                document.getElementById('secret1').style.display = 'flex';
+                buffer = "";
+            }
+
+            if (buffer.includes("dretli")) {
+                showDretliFile();
+                buffer = "";
+            }
+
+            if (e.key.toLowerCase() === 'e' && buffer.includes("exit")) {
+                document.querySelectorAll('.secret-overlay').forEach(el => el.style.display = 'none');
+                buffer = "";
+            }
+        });
+
+        function showDretliFile() {
+            const records = [
+                "02:14 - Whispered your name in an empty room",
+                "03:51 - Changed the ending of the book in real time",
+                "04:22 - Stood behind you while you were reading this",
+                "05:09 - Made the globe spin the wrong way",
+                "06:33 - Is now typing... from inside the site"
+            ];
+
+            let html = '';
+            records.forEach(r => {
+                html += `<div style="padding:14px; margin:12px 0; border-left:4px solid #ff4444;">${r}</div>`;
+            });
+            document.getElementById('cex-logs').innerHTML = html;
+            document.getElementById('dretli-file').style.display = 'flex';
+        }
+
+        function closeDretli() {
+            document.getElementById('dretli-file').style.display = 'none';
+        }
+
+        // Initialize
         window.onload = () => {
-            populateLogs();
-            liveUpdates();
-            console.log("%cDEROKLYN CONNECTED. WELCOME TO THE FRACTURE.", "color:#ffea00; font-family:monospace");
+            renderLogs();
+            liveUpdate();
         };
     </script>
 </body>
